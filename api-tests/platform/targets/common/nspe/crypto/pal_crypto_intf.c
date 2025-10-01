@@ -18,7 +18,7 @@
 
 #include "pal_crypto_intf.h"
 
-#define  PAL_KEY_SLOT_COUNT  32
+#define  PAL_KEY_SLOT_COUNT  50
 
 int pal_system_reset(void);
 psa_key_id_t g_global_key_array[PAL_KEY_SLOT_COUNT];
