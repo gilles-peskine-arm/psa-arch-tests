@@ -37,38 +37,38 @@ int32_t do_jpake_setup(psa_pake_operation_t *op, const uint8_t *user, const uint
 
   /* Initialize PSA crypto library */
   status = val->crypto_function(VAL_CRYPTO_INIT);
-  TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(1));
+  TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(101));
 
   /* Setting up the watchdog timer for each check */
   status = val->wd_reprogram_timer(WD_CRYPTO_TIMEOUT);
-  TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(2));
+  TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(102));
 
    /* Setup PAKE operation object */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SETUP,
                                   op,
                                   pw_key,
                                   cipher_suite);
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(3));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(103));
 
    /* Set role for PAKE Operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_ROLE,
                                   op,
                                   role);
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(4));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(104));
 
    /* Set user ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_USER,
                                   op,
                                   user,
                                   sizeof(user));
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(105));
 
     /* Set peer ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_PEER,
                                   op,
                                   peer,
                                   sizeof(peer));
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(6));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(106));
 
    return VAL_STATUS_SUCCESS;
 }
@@ -108,18 +108,18 @@ int32_t do_jpake_rounds(psa_pake_operation_t *user, psa_pake_operation_t *peer, 
 
    /* Initialize PSA crypto library */
    status = val->crypto_function(VAL_CRYPTO_INIT);
-   TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(1));
+   TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(201));
 
    /* Setting up the watchdog timer for each check */
    status = val->wd_reprogram_timer(WD_CRYPTO_TIMEOUT);
-   TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(2));
+   TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(202));
 
    if (flag) {
   /* Excpect a bad state error if psa_pake_get_shared_key called before key-exchange is completed */
     status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                   user, &attributes, &derv_key);
 
-    TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(3));
+    TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(203));
 
     val->print(PRINT_DEBUG, "Check for bad state is successful \n", 0);
    } else {
@@ -193,45 +193,45 @@ int32_t do_spake2p_setup(psa_pake_operation_t *op, const uint8_t *user, const ui
 
   /* Initialize PSA crypto library */
   status = val->crypto_function(VAL_CRYPTO_INIT);
-  TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(1));
+  TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(301));
 
   /* Setting up the watchdog timer for each check */
   status = val->wd_reprogram_timer(WD_CRYPTO_TIMEOUT);
-  TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(2));
+  TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(302));
 
    /* Setup PAKE operation object */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SETUP,
                                    op,
                                    key,
                                    cipher_suite);
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(3));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(303));
 
    /* Set role for PAKE Operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_ROLE,
                                   op,
                                   role);
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(4));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(304));
 
    /* Set user ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_USER,
                                   op,
                                   user,
                                   sizeof(user));
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(305));
 
    /* Set peer ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_PEER,
                                   op,
                                   peer,
                                   sizeof(peer));
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(6));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(306));
 
     /* Set context for the PAKE operation */
      status = val->crypto_function(VAL_CRYPTO_PAKE_SET_CONTEXT,
                                    op,
                                    context,
                                    sizeof(context));
-     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(7));
+     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(307));
 
    return VAL_STATUS_SUCCESS;
 }
@@ -255,18 +255,18 @@ int32_t do_spake2p_rounds(psa_pake_operation_t *client, psa_pake_operation_t *se
 
    /* Initialize PSA crypto library */
    status = val->crypto_function(VAL_CRYPTO_INIT);
-   TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(1));
+   TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(401));
 
    /* Setting up the watchdog timer for each check */
    status = val->wd_reprogram_timer(WD_CRYPTO_TIMEOUT);
-   TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(2));
+   TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(402));
 
    if (flag) {
   /* Excpect a bad state error if psa_pake_get_shared_key called before key-exchange is completed */
     status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                   client, &attributes, &derv_key);
 
-    TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(3));
+    TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(403));
 
     val->print(PRINT_DEBUG, "Check for bad state is successful \n", 0);
    } else {
@@ -309,7 +309,7 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
 
     /* Initialize the PSA crypto library*/
     status = val->crypto_function(VAL_CRYPTO_INIT);
-    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(1));
+    TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(501));
 
     for (i = 0; i < num_checks; i++)
      {
@@ -327,7 +327,7 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
 
        /* Setting up the watchdog timer for each check */
         status = val->wd_reprogram_timer(WD_CRYPTO_TIMEOUT);
-        TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(2));
+        TEST_ASSERT_EQUAL(status, VAL_STATUS_SUCCESS, TEST_CHECKPOINT_NUM(502));
 
        /* Setup the attributes for the key */
        if (PSA_ALG_IS_JPAKE(check1[i].alg))
@@ -372,7 +372,7 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
                                        check1[i].data1,
                                        check1[i].data1_length,
                                        &pw_key);
-         TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(3));
+         TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(503));
 
          status = do_jpake_setup(&user, check1[i].user_id, check1[i].peer_id, pw_key,
                                      check1[i].user_role, &cipher_suite);
@@ -387,7 +387,7 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
                                           check1[i].data1,
                                           check1[i].data1_length,
                                           &ckey);
-            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(4));
+            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(504));
 
             val->crypto_function(VAL_CRYPTO_SET_KEY_TYPE,
                                  &attributes,
@@ -398,7 +398,7 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
                                           check1[i].data2,
                                           check1[i].data2_length,
                                           &skey);
-            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
+            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(505));
 
             status = do_spake2p_setup(&client, check1[i].user_id, check1[i].peer_id,
                                       check1[i].context, ckey, check1[i].user_role, &cipher_suite);
@@ -433,29 +433,29 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
              status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                            &user, &attributes, &shared_key);
              TEST_ASSERT_DUAL(status, check1[i].expected_status[0],
-                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(6));
+                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(506));
 
              if (status == PSA_SUCCESS) {
              status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, shared_key);
-             TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(7));
+             TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(507));
            }
 
            }
 
             status = val->crypto_function(VAL_CRYPTO_PAKE_ABORT, &user);
-            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(8));
+            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(508));
 
             status = val->crypto_function(VAL_CRYPTO_PAKE_ABORT, &peer);
-            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(9));
+            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(509));
 
      /* Expect a bad state if psa_pake_get_shared_key is called on inactive PAKE operation object */
           status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                         &user, &attributes, &shared_key);
-          TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(10));
+          TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(510));
 
             /* Destroy the key */
             status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, pw_key);
-            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(11));
+            TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(511));
 
        } else if (PSA_ALG_IS_SPAKE2P(check1[i].alg))
           {
@@ -470,43 +470,43 @@ int32_t psa_pake_get_shared_key_test(caller_security_t caller __UNUSED)
              status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                            &client, &attributes, &shared_key);
              TEST_ASSERT_DUAL(status, check1[i].expected_status[0],
-                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(12));
+                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(512));
 
              if (status == PSA_SUCCESS) {
                /* Destroy the key */
                status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, shared_key);
-               TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(14));
+               TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(594));
              }
 
              status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                            &server, &attributes, &shared_key1);
              TEST_ASSERT_DUAL(status, check1[i].expected_status[0],
-                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(13));
+                                      check1[i].expected_status[1], TEST_CHECKPOINT_NUM(513));
 
              if (status == PSA_SUCCESS) {
                /* Destroy the key */
                status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, shared_key1);
-               TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(14));
+               TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(514));
             }
            }
 
               status = val->crypto_function(VAL_CRYPTO_PAKE_ABORT, &client);
-              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(15));
+              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(515));
 
               status = val->crypto_function(VAL_CRYPTO_PAKE_ABORT, &server);
-              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(16));
+              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(516));
 
         /* Expect a bad state if psa_pake_get_shared_key called on inactive PAKE operation object */
               status = val->crypto_function(VAL_CRYPTO_PAKE_GET_SHARED_KEY,
                                             &client, &attributes, &shared_key);
-              TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(17));
+              TEST_ASSERT_EQUAL(status, PSA_ERROR_BAD_STATE, TEST_CHECKPOINT_NUM(517));
 
             /* Destroy the key */
               status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, ckey);
-              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(18));
+              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(518));
 
               status = val->crypto_function(VAL_CRYPTO_DESTROY_KEY, skey);
-              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(19));
+              TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(519));
             }
 
    }
