@@ -25,7 +25,9 @@ const client_test_t test_c078_crypto_list[] = {
     NULL,
 };
 
-int32_t psa_pake_jpake_setup(psa_pake_operation_t *op, const uint8_t *user, const uint8_t *peer,
+int32_t psa_pake_jpake_setup(psa_pake_operation_t *op,
+                             const uint8_t *user, size_t user_len,
+                             const uint8_t *peer, size_t peer_len,
                               psa_key_id_t pw_key)
 {
   psa_status_t status;
@@ -69,15 +71,13 @@ int32_t psa_pake_jpake_setup(psa_pake_operation_t *op, const uint8_t *user, cons
    /* Set user ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_USER,
                                   op,
-                                  user,
-                                  sizeof(user));
+                                  user, user_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
 
    /* Set peer ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_PEER,
 	                          op,
-                                  peer,
-                                  sizeof(peer));
+                                  peer, peer_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(6));
 
    return VAL_STATUS_SUCCESS;
@@ -140,12 +140,12 @@ int32_t psa_pake_jpake_test(caller_security_t caller __UNUSED)
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(3));
 
    /* setup Jpake operation for user */
-    status = psa_pake_jpake_setup(&user, (const uint8_t *)"client", (const uint8_t *)"server",
+    status = psa_pake_jpake_setup(&user, (const uint8_t *)"client", 6, (const uint8_t *)"server", 6,
                                    pw_key);
     val->print(PRINT_DEBUG, "[check 1] : JPAKE operation setup for user done\n", 0);
 
     /* Setup jpake operation for peer */
-    status = psa_pake_jpake_setup(&peer, (const uint8_t *)"server", (const uint8_t *)"client",
+    status = psa_pake_jpake_setup(&peer, (const uint8_t *)"server", 6, (const uint8_t *)"client", 6,
                                     pw_key);
     val->print(PRINT_DEBUG, "[check 2] : JPAKE operation setup for peer done\n", 0);
     /* Round 1 key exchange */

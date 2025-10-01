@@ -49,7 +49,9 @@ int32_t get_output_buffer_size(psa_pake_step_t step, psa_algorithm_t alg,
   return output_size;
 }
 
-int32_t jpake_setup(psa_pake_operation_t *op, const uint8_t *user, const uint8_t *peer,
+int32_t jpake_setup(psa_pake_operation_t *op,
+                    const uint8_t *user, size_t user_len,
+                    const uint8_t *peer, size_t peer_len,
                 psa_key_id_t pw_key, psa_pake_role_t role, psa_pake_cipher_suite_t *cipher_suite)
 {
    psa_status_t status;
@@ -81,22 +83,23 @@ int32_t jpake_setup(psa_pake_operation_t *op, const uint8_t *user, const uint8_t
    /* Set user ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_USER,
                                   op,
-                                  user,
-                                  sizeof(user));
+                                  user, user_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
 
     /* Set peer ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_PEER,
                                   op,
-                                  peer,
-                                  sizeof(peer));
+                                  peer, peer_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(6));
 
    return VAL_STATUS_SUCCESS;
 }
 
-int32_t spake2p_setup(psa_pake_operation_t *op, const uint8_t *user, const uint8_t *peer,
-                      const uint8_t *context, psa_key_id_t key, psa_pake_role_t role,
+int32_t spake2p_setup(psa_pake_operation_t *op,
+                      const uint8_t *user, size_t user_len,
+                      const uint8_t *peer, size_t peer_len,
+                      const uint8_t *context, size_t context_len,
+                      psa_key_id_t key, psa_pake_role_t role,
                       psa_pake_cipher_suite_t *cipher_suite)
 {
   psa_status_t status;
@@ -127,22 +130,19 @@ int32_t spake2p_setup(psa_pake_operation_t *op, const uint8_t *user, const uint8
    /* Set user ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_USER,
                                   op,
-                                  user,
-                                  sizeof(user));
+                                  user, user_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
 
    /* Set peer ID for PAKE operation */
     status = val->crypto_function(VAL_CRYPTO_PAKE_SET_PEER,
                                   op,
-                                  peer,
-                                  sizeof(peer));
+                                  peer, peer_len);
     TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(6));
 
     /* Set context for the PAKE operation */
      status = val->crypto_function(VAL_CRYPTO_PAKE_SET_CONTEXT,
                                    op,
-                                   context,
-                                   sizeof(context));
+                                   context, context_len);
      TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(7));
 
    return VAL_STATUS_SUCCESS;
@@ -233,7 +233,8 @@ int32_t psa_pake_output_test(caller_security_t caller __UNUSED)
                                       &pw_key);
          TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(3));
 
-         status = jpake_setup(&user, check1[i].user_id, check1[i].peer_id, pw_key,
+         status = jpake_setup(&user, check1[i].user_id, check1[i].user_id_len,
+                              check1[i].peer_id, check1[i].peer_id_len, pw_key,
                                       check1[i].user_role, &cipher_suite);
 
          } else
@@ -256,10 +257,16 @@ int32_t psa_pake_output_test(caller_security_t caller __UNUSED)
                                           &skey);
             TEST_ASSERT_EQUAL(status, PSA_SUCCESS, TEST_CHECKPOINT_NUM(5));
 
-            status = spake2p_setup(&client, check1[i].user_id, check1[i].peer_id, check1[i].context,
+            status = spake2p_setup(&client,
+                                   check1[i].user_id, check1[i].user_id_len,
+                                   check1[i].peer_id, check1[i].peer_id_len,
+                                   check1[i].context, check1[i].context_len,
                                    ckey, check1[i].user_role, &cipher_suite);
 
-            status = spake2p_setup(&server, check1[i].peer_id, check1[i].user_id, check1[i].context,
+            status = spake2p_setup(&server,
+                                   check1[i].peer_id, check1[i].peer_id_len,
+                                   check1[i].user_id, check1[i].user_id_len,
+                                   check1[i].context, check1[i].context_len,
                                    skey, check1[i].peer_role, &cipher_suite);
         }
 
