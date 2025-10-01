@@ -38,6 +38,7 @@ typedef uint32_t            cfg_id_t;
 #endif
 
 #define PAL_STATUS_UNSUPPORTED_FUNC      0xFF
+#define PAL_STATUS_TOO_MANY_KEYS         0xFE
 
 typedef enum {
     PAL_STATUS_SUCCESS = 0x0,

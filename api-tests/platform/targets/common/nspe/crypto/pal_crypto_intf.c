@@ -386,6 +386,9 @@ int32_t pal_crypto_function(int type, va_list valist)
 			status = psa_copy_key(key,
 								c_attributes,
 								target_key);
+                        if (g_key_count >= PAL_KEY_SLOT_COUNT) {
+                            return PAL_STATUS_TOO_MANY_KEYS;
+                        }
 			g_global_key_array[g_key_count++] = *target_key;
                         return status;
 			break;

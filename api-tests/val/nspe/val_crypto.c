@@ -20,6 +20,7 @@
 #include "val_framework.h"
 #include "val_client_defs.h"
 #include "val_crypto.h"
+#include "val_peripherals.h"
 
 /**
     @brief    - This API will call the requested crypto function
@@ -36,6 +37,11 @@ int32_t val_crypto_function(int type, ...)
     va_start(valist, type);
     status = pal_crypto_function(type, valist);
     va_end(valist);
+
+    if (status == PAL_STATUS_TOO_MANY_KEYS) {
+        val_print(PRINT_ERROR, "Error in test suite: too many keys! Increase PAL_KEY_SLOT_COUNT.\n", 0);
+    }
+
     return status;
 #else
     (void)type;
