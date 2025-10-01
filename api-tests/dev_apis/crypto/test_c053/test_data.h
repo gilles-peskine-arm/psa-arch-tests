@@ -222,7 +222,7 @@ static const test_data check1[] = {
     .input            = &hash_input,
     .input_length     = sizeof(hash_input),
     .signature        = signature_4,
-    .signature_length = 129,
+    .signature_length = 127,
     .expected_status  = PSA_ERROR_INVALID_SIGNATURE
 },
 #endif
